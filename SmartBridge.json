@@ -1,0 +1,772 @@
+{
+  "name": "SmartBridge",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "readStatus": "unread"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1536,
+        -528
+      ],
+      "id": "c804529a-1ce6-4b04-9b4e-3edd86ae7816",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "kinDkXIGnOOyj100",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "a7f84d8b-65cc-4b1f-af94-495767cb9ad5",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1536,
+        -336
+      ],
+      "id": "559118c7-c14a-4faa-b066-d5018aec098c",
+      "name": "Webhook",
+      "webhookId": "a7f84d8b-65cc-4b1f-af94-495767cb9ad5"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1536,
+        -128
+      ],
+      "id": "dc905cb3-bb58-48c8-b67f-c6b0fa3eb71e",
+      "name": "Telegram Trigger",
+      "webhookId": "8832a851-c23c-4416-a18d-7f6850228693",
+      "credentials": {
+        "telegramApi": {
+          "id": "eAAP3JZeDiFBwJpy",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d4c916f1-0d42-4dd5-8637-e74d91a18b09",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -704,
+        -128
+      ],
+      "id": "bf6f1d5d-636e-42c3-87be-72dee0ebf86b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d4c916f1-0d42-4dd5-8637-e74d91a18b09",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -720,
+        -528
+      ],
+      "id": "ca660e12-1f93-4783-94f7-c1f1ea888c62",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "content": "## Trigger's",
+        "height": 624,
+        "width": 288
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1616,
+        -592
+      ],
+      "typeVersion": 1,
+      "id": "f77e8ad7-539c-49af-b485-c4478a84b741",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## AI Models",
+        "height": 624,
+        "width": 288,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1296,
+        -592
+      ],
+      "typeVersion": 1,
+      "id": "7165b1ed-b4fa-46c9-bc4d-23c1ba09be4c",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Post processing and Conditional Logic",
+        "height": 624,
+        "width": 480,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -976,
+        -592
+      ],
+      "typeVersion": 1,
+      "id": "218586ff-79c1-40f9-aa09-391bc67e92e2",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=The ticket was created with following ticket ID  {{ $json.id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -144,
+        -336
+      ],
+      "id": "89b79929-71f0-4b28-b50b-27d80a8ac0a5",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an input validator for a support ticket system. The following user message was received: \"{{ $json.snippet }}\"\nExtract the following fields, if present:\n\nname (from username, first name, or provided text)\n\nissue description (what is the user’s problem?)\n\nemail address (mandatory for follow-up and communication)\n\nIf ALL required fields are present (name, issue description, and email), reply EXACTLY in JSON:\n\n{\"valid\": true, \"fields\": {\"name\": \"...\", \"issue_description\": \"...\", \"email\": \"...\"}}\nIf any fields are missing, reply EXACTLY in JSON:\n\n{\"valid\": false, \"missing\": [list missing fields as strings], \"message\": \"Ask the user in Telegram for ALL missing fields in one polite concise sentence.\"}\n\nDO NOT add any extra explanation."
+            }
+          ]
+        },
+        "simplify": false,
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1264,
+        -528
+      ],
+      "id": "8e4b354a-dcd2-4461-a81b-016657aafad7",
+      "name": "LLM for Gmail Request",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "BAAs8BLkPEmwP2s3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an input validator for a support ticket system. The following user message was received: \"{{ $json[\"message\"][\"text\"] }}\"\nExtract the following fields, if present:\n\nname (from username, first name, or provided text)\n\nissue description (what is the user’s problem?)\n\nemail address (mandatory for follow-up and communication)\n\nIf ALL required fields are present (name, issue description, and email), reply EXACTLY in JSON:\n\n{\"valid\": true, \"fields\": {\"name\": \"...\", \"issue_description\": \"...\", \"email\": \"...\"}}\nIf any fields are missing, reply EXACTLY in JSON:\n\nIf any fields are missing, reply EXACTLY in JSON:\n\n{\"valid\": false, \"missing\": [\"field1\", \"field2\"], \"message\": \"Please share your <missing fields> so I can create your support ticket.\"}\n\n\nRules:\n\nReplace <missing fields> with a comma-separated list of the missing fields.\n\nDO NOT output the template text \"Ask the user in Telegram…\"\n\nDO NOT add explanations.\n\nResponse must be valid JSON only."
+            }
+          ]
+        },
+        "simplify": false,
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        -1264,
+        -128
+      ],
+      "id": "5ef71b21-8685-4d4f-82ee-8f43a7a6bb3e",
+      "name": "LLM for Telegram Request",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "BAAs8BLkPEmwP2s3",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract the JSON string from Gemini node response\nconst jsonString = $input.first().json.candidates[0].content.parts[0].text;\n\n// Parse the string to JSON object\nconst parsed = JSON.parse(jsonString);\n\n// Return parsed JSON as output\nreturn [{ json: parsed }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -928,
+        -528
+      ],
+      "id": "c8d37738-b24c-4010-b2aa-0668ac83da8e",
+      "name": "Gmail LLM PP"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the 'body' object from the webhook data\nconst body = $input.first().json.body || {};\n\n// Extract fields, trim whitespace, and do basic cleanup (e.g., \" at \" to \"@\")\nconst issue_description = (body.issue_description || '').trim();\nlet user_email = (body.user_email || '').trim().replace(/ at /gi, '@').replace(/\\s+/g, '').toLowerCase();\nconst contact_channel = (body.contact_channel || '').trim();\nconst user_confirmation = !!body.user_confirmation;\nconst user_name = (body.user_name || '').trim();\n\n// Very basic email validation pattern\nconst emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nconst is_email_valid = emailPattern.test(user_email);\n\nreturn [\n  {\n    json: {\n      issue_description,\n      user_email,\n      contact_channel,\n      user_confirmation,\n      user_name,\n      is_email_valid\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -928,
+        -336
+      ],
+      "id": "993f1be2-23aa-4e49-803e-f71d8365615b",
+      "name": "Weebhook PP"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract the JSON string from Gemini node response\nconst jsonString = $input.first().json.candidates[0].content.parts[0].text;\n\n// Parse the string to JSON object\nconst parsed = JSON.parse(jsonString);\n\n// Return parsed JSON as output\nreturn [{ json: parsed }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -928,
+        -128
+      ],
+      "id": "9486e70b-c268-44fc-b0e8-cb575731ea41",
+      "name": "Telegram LLM PP"
+    },
+    {
+      "parameters": {
+        "content": "## Create Jira Ticket",
+        "height": 656,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -464,
+        -608
+      ],
+      "typeVersion": 1,
+      "id": "7ebd36f5-3494-4695-b9ca-65042e5f0a0a",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $('Telegram LLM PP').item.json.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -144,
+        64
+      ],
+      "id": "e8b6ed2b-ce2b-475c-aa25-db035e2fff53",
+      "name": "Telegram Failed Response",
+      "webhookId": "1fb3847f-3dbb-4d92-a71e-3669ce5da739",
+      "credentials": {
+        "telegramApi": {
+          "id": "eAAP3JZeDiFBwJpy",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Ticket has been successfully created with following id -  {{ $json.id }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -144,
+        -144
+      ],
+      "id": "9180c396-4afa-4b9b-9920-ef245e617ff1",
+      "name": "Telegram Positive Response",
+      "webhookId": "6ccc7cdb-c537-40dd-b8e1-a09ea156f3f7",
+      "credentials": {
+        "telegramApi": {
+          "id": "eAAP3JZeDiFBwJpy",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "message": "={{ $('Gmail LLM PP').item.json.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        64,
+        -752
+      ],
+      "id": "fa294c41-468a-4ef4-a5f3-eb7efdbffc8d",
+      "name": "Gmail Failed Response",
+      "webhookId": "5e880297-dead-43ab-a7ea-5875a672716b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "kinDkXIGnOOyj100",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $json.id }}",
+        "message": "=A ticket with following id  {{ $('Create Gmail Issue').item.json.id }} is created. We will update you via email you have provided.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        64,
+        -544
+      ],
+      "id": "e3d23a34-4ac1-4632-83ea-77206e88ffe2",
+      "name": "Gmail Positive Response",
+      "webhookId": "4dc6c37e-598e-4a4d-b310-5e4151fed2b6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "kinDkXIGnOOyj100",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -144,
+        -752
+      ],
+      "id": "df2017ce-fb75-46be-99c1-ef2753694900",
+      "name": "Mark a message as read failed",
+      "webhookId": "01b5096c-884a-45ae-a919-f6007478dabd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "kinDkXIGnOOyj100",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "markAsRead",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -144,
+        -544
+      ],
+      "id": "f5d60759-e4a0-4c30-84c9-d020cac5b372",
+      "name": "Mark as read success",
+      "webhookId": "01b5096c-884a-45ae-a919-f6007478dabd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "kinDkXIGnOOyj100",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Final Responses",
+        "height": 1088,
+        "width": 448,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -192,
+        -832
+      ],
+      "typeVersion": 1,
+      "id": "86d637d3-ba3d-4263-be85-869cf86d2bad",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "project": {
+          "__rl": true,
+          "value": "10000",
+          "mode": "list",
+          "cachedResultName": "Smart Bridge"
+        },
+        "issueType": {
+          "__rl": true,
+          "value": "10005",
+          "mode": "list",
+          "cachedResultName": "Service Request"
+        },
+        "summary": "={{ $json.fields.issue_description }}",
+        "additionalFields": {
+          "description": "=Issue is reported by  {{ $json.fields.name }} and it to be communicated via following email {{ $json.fields.email }}"
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -544
+      ],
+      "id": "c9ec5ccc-c34f-4fb0-8826-17f742d75289",
+      "name": "Create Gmail Issue",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "pZJ7aHJLBpB1Oh98",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "project": {
+          "__rl": true,
+          "value": "10000",
+          "mode": "list",
+          "cachedResultName": "Smart Bridge"
+        },
+        "issueType": {
+          "__rl": true,
+          "value": "10005",
+          "mode": "list",
+          "cachedResultName": "Service Request"
+        },
+        "summary": "={{ $json.issue_description }}",
+        "additionalFields": {
+          "description": "=The issue was reported by  {{ $json.user_name }} and the user is to be communicated via following email {{ $json.user_email }}"
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -336
+      ],
+      "id": "a96aa252-c47c-448b-965e-81599b90e289",
+      "name": "Create Voice Agent Issue",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "pZJ7aHJLBpB1Oh98",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "project": {
+          "__rl": true,
+          "value": "10000",
+          "mode": "list",
+          "cachedResultName": "Smart Bridge"
+        },
+        "issueType": {
+          "__rl": true,
+          "value": "10005",
+          "mode": "list",
+          "cachedResultName": "Service Request"
+        },
+        "summary": "={{ $json.fields.issue_description }}",
+        "additionalFields": {
+          "description": "=Following Issue is reported by -  {{ $json.fields.name }} and is to be communicated vai following email - {{ $json.fields.email }}"
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -144
+      ],
+      "id": "3de1d0ad-ac2f-4df2-97f4-f3f62e48cd98",
+      "name": "Create Telegream issue",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "pZJ7aHJLBpB1Oh98",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "LLM for Telegram Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Create Telegream issue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram Failed Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "LLM for Gmail Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Create Gmail Issue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark a message as read failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Weebhook PP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM for Gmail Request": {
+      "main": [
+        [
+          {
+            "node": "Gmail LLM PP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM for Telegram Request": {
+      "main": [
+        [
+          {
+            "node": "Telegram LLM PP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail LLM PP": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weebhook PP": {
+      "main": [
+        [
+          {
+            "node": "Create Voice Agent Issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram LLM PP": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark a message as read failed": {
+      "main": [
+        [
+          {
+            "node": "Gmail Failed Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as read success": {
+      "main": [
+        [
+          {
+            "node": "Gmail Positive Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Gmail Issue": {
+      "main": [
+        [
+          {
+            "node": "Mark as read success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Voice Agent Issue": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Telegream issue": {
+      "main": [
+        [
+          {
+            "node": "Telegram Positive Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "87762c5b-f97d-4da5-958a-93c289f24389",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "558d88703fb65b2d0e44613bc35916258b0f0bf983c5d4730c00c424b77ca36a"
+  },
+  "id": "wLO2kyLERTDOz422",
+  "tags": []
+}
